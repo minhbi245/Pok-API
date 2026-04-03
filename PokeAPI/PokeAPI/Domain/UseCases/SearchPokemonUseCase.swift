@@ -2,9 +2,9 @@ import Combine
 
 final class SearchPokemonUseCase {
 
-    private let repository: PokemonRepositoryProtocol
+    private let repository: PokemonSearching
 
-    init(repository: PokemonRepositoryProtocol) {
+    init(repository: PokemonSearching) {
         self.repository = repository
     }
 

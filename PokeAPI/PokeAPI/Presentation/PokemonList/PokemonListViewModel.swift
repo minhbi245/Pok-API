@@ -1,14 +1,15 @@
 import Foundation
 import Combine
 
+@MainActor
 final class PokemonListViewModel {
 
     // MARK: - Published State
 
-    @Published var pokemon: [Pokemon] = []
-    @Published var filteredPokemon: [Pokemon] = []
-    @Published var isLoading = false
-    @Published var error: String?
+    @Published private(set) var pokemon: [Pokemon] = []
+    @Published private(set) var filteredPokemon: [Pokemon] = []
+    @Published private(set) var isLoading = false
+    @Published private(set) var error: String?
     @Published var searchText = ""
     @Published var selectedType: PokemonType?
 

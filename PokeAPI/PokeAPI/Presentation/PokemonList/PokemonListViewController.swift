@@ -7,7 +7,7 @@ final class PokemonListViewController: BaseViewController {
     // MARK: - Dependencies
 
     private let viewModel: PokemonListViewModel
-    private let container: DIContainer
+    private var coordinator: PokemonListCoordinator?
 
     // MARK: - UI Elements
 
@@ -32,10 +32,14 @@ final class PokemonListViewController: BaseViewController {
 
     // MARK: - Init
 
-    init(viewModel: PokemonListViewModel, container: DIContainer) {
+    init(viewModel: PokemonListViewModel) {
         self.viewModel = viewModel
-        self.container = container
         super.init(nibName: nil, bundle: nil)
+    }
+
+    /// Set coordinator after VC is embedded in a navigation controller
+    func setCoordinator(_ coordinator: PokemonListCoordinator) {
+        self.coordinator = coordinator
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) not implemented") }
@@ -204,15 +208,7 @@ extension PokemonListViewController: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         guard indexPath.item < viewModel.filteredPokemon.count else { return }
         let pokemon = viewModel.filteredPokemon[indexPath.item]
-        let detailVM = PokemonDetailViewModel(
-            pokemonID: pokemon.id,
-            pokemonName: pokemon.name,
-            fetchDetailUseCase: container.makeFetchPokemonDetailUseCase(),
-            fetchEvolutionUseCase: container.makeFetchEvolutionChainUseCase(),
-            favoritesRepository: container.favoritesRepository
-        )
-        let detailVC = PokemonDetailViewController(viewModel: detailVM)
-        navigationController?.pushViewController(detailVC, animated: true)
+        coordinator?.showDetail(for: pokemon)
     }
 
     func collectionView(_ collectionView: UICollectionView, willDisplay cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {

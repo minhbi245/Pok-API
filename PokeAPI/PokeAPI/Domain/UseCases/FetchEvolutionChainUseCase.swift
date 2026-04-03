@@ -2,9 +2,9 @@ import Combine
 
 final class FetchEvolutionChainUseCase {
 
-    private let repository: PokemonRepositoryProtocol
+    private let repository: EvolutionChainFetching
 
-    init(repository: PokemonRepositoryProtocol) {
+    init(repository: EvolutionChainFetching) {
         self.repository = repository
     }
 

@@ -12,9 +12,13 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             fetchListUseCase: container.makeFetchPokemonListUseCase(),
             favoritesRepository: container.favoritesRepository
         )
-        let listVC = PokemonListViewController(viewModel: viewModel, container: container)
+        let listVC = PokemonListViewController(viewModel: viewModel)
         let navigationController = UINavigationController(rootViewController: listVC)
         navigationController.navigationBar.prefersLargeTitles = true
+
+        // Wire coordinator after navigation controller is ready
+        let coordinator = PokemonListCoordinator(navigationController: navigationController, container: container)
+        listVC.setCoordinator(coordinator)
 
         window = UIWindow(windowScene: windowScene)
         window?.rootViewController = navigationController

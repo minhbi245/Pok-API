@@ -2,9 +2,9 @@ import Combine
 
 final class FetchPokemonDetailUseCase {
 
-    private let repository: PokemonRepositoryProtocol
+    private let repository: PokemonDetailFetching
 
-    init(repository: PokemonRepositoryProtocol) {
+    init(repository: PokemonDetailFetching) {
         self.repository = repository
     }
 

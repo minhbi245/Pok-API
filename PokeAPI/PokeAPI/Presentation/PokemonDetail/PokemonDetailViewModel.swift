@@ -1,15 +1,16 @@
 import Foundation
 import Combine
 
+@MainActor
 final class PokemonDetailViewModel {
 
     // MARK: - Published State
 
-    @Published var detail: PokemonDetail?
-    @Published var evolutionChain: EvolutionChain?
-    @Published var isLoading = true
-    @Published var isFavorite = false
-    @Published var error: String?
+    @Published private(set) var detail: PokemonDetail?
+    @Published private(set) var evolutionChain: EvolutionChain?
+    @Published private(set) var isLoading = true
+    @Published private(set) var isFavorite = false
+    @Published private(set) var error: String?
 
     // MARK: - Properties
 
@@ -64,7 +65,7 @@ final class PokemonDetailViewModel {
             .store(in: &cancellables)
     }
 
-    @Published var evolutionError: String?
+    @Published private(set) var evolutionError: String?
 
     private func loadEvolutionChain(id: Int) {
         fetchEvolutionUseCase.execute(id: id)
