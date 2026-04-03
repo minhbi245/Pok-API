@@ -89,14 +89,17 @@ final class TypeFilterView: UIView {
                 isSelected = button.tag == -1
             }
 
+            // Must update via configuration — legacy backgroundColor/setTitleColor ignored
+            var config = button.configuration ?? .filled()
             if isSelected {
                 let color = selected?.color ?? .systemBlue
-                button.backgroundColor = color
-                button.setTitleColor(selected?.usesDarkText == true ? .black : .white, for: .normal)
+                config.baseBackgroundColor = color
+                config.baseForegroundColor = selected?.usesDarkText == true ? .black : .white
             } else {
-                button.backgroundColor = UIColor(hex: 0xE8E8E8)
-                button.setTitleColor(UIColor(hex: 0x6B6B6B), for: .normal)
+                config.baseBackgroundColor = UIColor(hex: 0xE8E8E8)
+                config.baseForegroundColor = UIColor(hex: 0x6B6B6B)
             }
+            button.configuration = config
         }
     }
 }
