@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390">
+<title>Pokemon Detail — Wireframe</title>
+<style>
+  /* ── Reset ── */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── iPhone Frame ── */
+  .iphone-frame {
+    width: 390px;
+    background: #FFFFFF;
+    border-radius: 44px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+    border: 8px solid #1D1D1D;
+    padding-bottom: 34px;
+  }
+
+  /* ── Status Bar ── */
+  .status-bar {
+    height: 54px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 24px 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1D1D1D;
+    position: relative;
+    z-index: 10;
+  }
+  .status-bar .time { font-weight: 700; }
+  .status-icons { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+
+  /* ── Navigation Bar ── */
+  .nav-bar-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 16px 8px;
+    position: relative;
+    z-index: 10;
+  }
+  .back-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #6390F0;
+    font-size: 17px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+  .back-arrow {
+    font-size: 22px;
+    line-height: 1;
+  }
+  .fav-btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    cursor: pointer;
+    color: #FF3B30;
+  }
+
+  /* ── Header Section ── */
+  .detail-header {
+    position: relative;
+    text-align: center;
+    padding: 8px 16px 24px;
+    overflow: hidden;
+  }
+  .header-bg {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 280px;
+    border-radius: 140px;
+    background: #6390F0;
+    opacity: 0.12;
+  }
+  .detail-header .poke-img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    position: relative;
+    z-index: 1;
+  }
+  .name-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .detail-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1D1D1D;
+  }
+  .detail-id {
+    font-size: 20px;
+    font-weight: 600;
+    color: #A0A0A0;
+  }
+  .detail-badges {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Type Badge ── */
+  .badge {
+    height: 26px;
+    padding: 0 14px;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    letter-spacing: 0.3px;
+  }
+  .type-water { background: #6390F0; }
+  .type-grass { background: #7AC74C; }
+  .type-poison { background: #A33EA1; }
+  .type-fire { background: #EE8130; }
+  .type-electric { background: #F7D02C; color: #1D1D1D; }
+  .type-flying { background: #A98FF3; }
+  .type-dragon { background: #6F35FC; }
+  .type-psychic { background: #F95587; }
+
+  /* ── Content Sections ── */
+  .content {
+    padding: 0 16px;
+  }
+
+  .section {
+    margin-bottom: 24px;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1D1D1D;
+    margin-bottom: 12px;
+  }
+
+  /* ── About Section ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  .about-item {
+    text-align: center;
+    background: #F5F5F5;
+    border-radius: 12px;
+    padding: 14px 8px;
+  }
+  .about-value {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1D1D1D;
+    margin-bottom: 4px;
+  }
+  .about-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #A0A0A0;
+  }
+
+  /* ── Description ── */
+  .description {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #6B6B6B;
+  }
+
+  /* ── Stats Section ── */
+  .stat-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .stat-label {
+    width: 56px;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6B6B6B;
+    flex-shrink: 0;
+  }
+  .stat-value {
+    width: 36px;
+    text-align: right;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1D1D1D;
+    flex-shrink: 0;
+  }
+  .stat-bar-track {
+    flex: 1;
+    height: 6px;
+    background: #E8E8E8;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .stat-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: #6390F0;
+    transition: width 0.6s ease;
+  }
+
+  /* ── Evolution Chain ── */
+  .evo-scroll {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    overflow-x: auto;
+    padding: 8px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .evo-scroll::-webkit-scrollbar { display: none; }
+  .evo-card {
+    flex-shrink: 0;
+    width: 90px;
+    text-align: center;
+    padding: 8px;
+    background: #F5F5F5;
+    border-radius: 16px;
+  }
+  .evo-card.active {
+    background: rgba(99, 144, 240, 0.12);
+    border: 2px solid #6390F0;
+  }
+  .evo-card img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+  }
+  .evo-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1D1D1D;
+    margin-top: 4px;
+    text-transform: capitalize;
+  }
+  .evo-arrow {
+    flex-shrink: 0;
+    color: #A0A0A0;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 0 2px;
+  }
+
+  /* ── Annotation Notes ── */
+  .annotation {
+    display: inline-block;
+    background: #FF3B30;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    pointer-events: none;
+    white-space: nowrap;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* ── Home Indicator ── */
+  .home-indicator {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .home-indicator .bar {
+    width: 134px;
+    height: 5px;
+    background: #1D1D1D;
+    border-radius: 3px;
+  }
+
+  /* ── Separator ── */
+  .sep {
+    height: 1px;
+    background: #E8E8E8;
+    margin: 0 0 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="iphone-frame">
+
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span class="time">9:41</span>
+    <div class="status-icons">
+      <span>&#9679;&#9679;&#9679;&#9679;&#9675;</span>
+      <span>WiFi</span>
+      <span>100%</span>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <div class="nav-bar-detail">
+    <div class="back-btn">
+      <span class="back-arrow">&#8249;</span>
+      Pokedex
+    </div>
+    <div class="fav-btn" title="Favorite">&#9829; <span class="annotation">UIBarButtonItem</span></div>
+  </div>
+
+  <!-- Header: Image + Name + Badges -->
+  <div class="detail-header">
+    <div class="header-bg"></div>
+    <img class="poke-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" alt="Squirtle" onerror="this.style.background='#E8E8E8';this.style.borderRadius='16px';this.alt='[Squirtle]';">
+    <div class="name-row">
+      <span class="detail-name">Squirtle</span>
+      <span class="detail-id">#007</span>
+    </div>
+    <div class="detail-badges">
+      <span class="badge type-water">Water</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- About Section -->
+    <div class="section">
+      <div class="section-title">About <span class="annotation">Height/Weight/Abilities</span></div>
+      <div class="about-grid">
+        <div class="about-item">
+          <div class="about-value">0.5 m</div>
+          <div class="about-label">Height</div>
+        </div>
+        <div class="about-item">
+          <div class="about-value">9.0 kg</div>
+          <div class="about-label">Weight</div>
+        </div>
+        <div class="about-item">
+          <div class="about-value">Torrent</div>
+          <div class="about-label">Ability</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="section">
+      <p class="description">After birth, its back swells and hardens into a shell. Powerfully sprays foam from its mouth. It shelters itself in its shell, then strikes back with spouts of water at every opportunity.</p>
+    </div>
+
+    <div class="sep"></div>
+
+    <!-- Stats Section -->
+    <div class="section">
+      <div class="section-title">Base Stats <span class="annotation">Max 255, bar fill = val/255</span></div>
+
+      <div class="stat-row">
+        <span class="stat-label">HP</span>
+        <span class="stat-value">44</span>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:17.2%;"></div></div>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Attack</span>
+        <span class="stat-value">48</span>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:18.8%;"></div></div>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Defense</span>
+        <span class="stat-value">65</span>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:25.5%;"></div></div>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Sp. Atk</span>
+        <span class="stat-value">50</span>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:19.6%;"></div></div>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Sp. Def</span>
+        <span class="stat-value">64</span>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:25.1%;"></div></div>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Speed</span>
+        <span class="stat-value">43</span>
+        <div class="stat-bar-track"><div class="stat-bar-fill" style="width:16.9%;"></div></div>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+
+    <!-- Evolution Chain -->
+    <div class="section">
+      <div class="section-title">Evolution <span class="annotation">Horizontal UIScrollView</span></div>
+      <div class="evo-scroll">
+        <div class="evo-card">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" alt="Squirtle" onerror="this.style.background='#E8E8E8';this.style.borderRadius='8px';">
+          <div class="evo-name">Squirtle</div>
+        </div>
+        <span class="evo-arrow">&#8250;</span>
+        <div class="evo-card">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png" alt="Wartortle" onerror="this.style.background='#E8E8E8';this.style.borderRadius='8px';">
+          <div class="evo-name">Wartortle</div>
+        </div>
+        <span class="evo-arrow">&#8250;</span>
+        <div class="evo-card">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png" alt="Blastoise" onerror="this.style.background='#E8E8E8';this.style.borderRadius='8px';">
+          <div class="evo-name">Blastoise</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Home Indicator -->
+  <div class="home-indicator">
+    <div class="bar"></div>
+  </div>
+
+</div>
+
+</body>
+</html>
