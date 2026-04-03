@@ -1,0 +1,98 @@
+import UIKit
+import Combine
+import SnapKit
+
+/// Horizontal scroll of type filter chips
+final class TypeFilterView: UIView {
+
+    /// Publishes selected type (nil = "All")
+    let selectedType = CurrentValueSubject<PokemonType?, Never>(nil)
+
+    private let scrollView: UIScrollView = {
+        let sv = UIScrollView()
+        sv.showsHorizontalScrollIndicator = false
+        sv.contentInset = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
+        return sv
+    }()
+
+    private let stack: UIStackView = {
+        let stack = UIStackView()
+        stack.axis = .horizontal
+        stack.spacing = 8
+        return stack
+    }()
+
+    private var buttons: [UIButton] = []
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        setupUI()
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) not implemented") }
+
+    private func setupUI() {
+        addSubview(scrollView)
+        scrollView.snp.makeConstraints { make in
+            make.edges.equalToSuperview()
+            make.height.equalTo(44)
+        }
+        scrollView.addSubview(stack)
+        stack.snp.makeConstraints { make in
+            make.edges.equalToSuperview().inset(UIEdgeInsets(top: 6, left: 0, bottom: 6, right: 0))
+            make.height.equalTo(32)
+        }
+
+        // "All" button
+        let allButton = makeChipButton(title: "All", tag: -1)
+        stack.addArrangedSubview(allButton)
+        buttons.append(allButton)
+
+        // One button per type
+        for (index, type) in PokemonType.allCases.enumerated() {
+            let button = makeChipButton(title: type.rawValue.capitalized, tag: index)
+            stack.addArrangedSubview(button)
+            buttons.append(button)
+        }
+
+        updateSelection(nil)
+    }
+
+    private func makeChipButton(title: String, tag: Int) -> UIButton {
+        let button = UIButton(type: .system)
+        button.setTitle(title, for: .normal)
+        button.titleLabel?.font = .systemFont(ofSize: 14, weight: .medium)
+        button.layer.cornerRadius = 16
+        button.clipsToBounds = true
+        button.tag = tag
+        button.contentEdgeInsets = UIEdgeInsets(top: 0, left: 12, bottom: 0, right: 12)
+        button.addTarget(self, action: #selector(chipTapped(_:)), for: .touchUpInside)
+        return button
+    }
+
+    @objc private func chipTapped(_ sender: UIButton) {
+        let type: PokemonType? = sender.tag == -1 ? nil : PokemonType.allCases[sender.tag]
+        selectedType.send(type)
+        updateSelection(type)
+    }
+
+    private func updateSelection(_ selected: PokemonType?) {
+        for button in buttons {
+            let isSelected: Bool
+            if let selected {
+                isSelected = button.tag >= 0 && PokemonType.allCases[button.tag] == selected
+            } else {
+                isSelected = button.tag == -1
+            }
+
+            if isSelected {
+                let color = selected?.color ?? .systemBlue
+                button.backgroundColor = color
+                button.setTitleColor(selected?.usesDarkText == true ? .black : .white, for: .normal)
+            } else {
+                button.backgroundColor = UIColor(hex: 0xE8E8E8)
+                button.setTitleColor(UIColor(hex: 0x6B6B6B), for: .normal)
+            }
+        }
+    }
+}

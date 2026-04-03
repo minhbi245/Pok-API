@@ -1,0 +1,53 @@
+name: PokeAPI
+options:
+  bundleIdPrefix: com.leong.pokeapi
+  deploymentTarget:
+    iOS: "15.0"
+  xcodeVersion: "15.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+packages:
+  SnapKit:
+    url: https://github.com/SnapKit/SnapKit.git
+    from: "5.6.0"
+  Kingfisher:
+    url: https://github.com/onevcat/Kingfisher.git
+    from: "7.0.0"
+
+targets:
+  PokeAPI:
+    type: application
+    platform: iOS
+    sources:
+      - PokeAPI
+    resources:
+      - path: PokeAPI/Resources/Assets.xcassets
+      - path: PokeAPI/Resources/LaunchScreen.storyboard
+    info:
+      path: PokeAPI/Resources/Info.plist
+    dependencies:
+      - package: SnapKit
+      - package: Kingfisher
+    settings:
+      base:
+        INFOPLIST_FILE: PokeAPI/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.leong.pokeapi
+        SWIFT_VERSION: "5.0"
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+
+  PokeAPITests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - PokeAPITests
+    dependencies:
+      - target: PokeAPI
+
+  PokeAPIUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - PokeAPIUITests
+    dependencies:
+      - target: PokeAPI
