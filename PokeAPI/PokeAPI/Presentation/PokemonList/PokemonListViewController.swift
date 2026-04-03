@@ -186,7 +186,11 @@ extension PokemonListViewController: UICollectionViewDataSource {
     }
 
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: PokemonCell.reuseID, for: indexPath) as! PokemonCell
+        guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: PokemonCell.reuseID, for: indexPath) as? PokemonCell else {
+            return UICollectionViewCell()
+        }
+        // Bounds-check to prevent index-out-of-range during debounced filter updates
+        guard indexPath.item < viewModel.filteredPokemon.count else { return cell }
         let pokemon = viewModel.filteredPokemon[indexPath.item]
         cell.configure(with: pokemon, isFavorite: viewModel.isFavorite(id: pokemon.id))
         return cell
@@ -198,6 +202,7 @@ extension PokemonListViewController: UICollectionViewDataSource {
 extension PokemonListViewController: UICollectionViewDelegate {
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        guard indexPath.item < viewModel.filteredPokemon.count else { return }
         let pokemon = viewModel.filteredPokemon[indexPath.item]
         let detailVM = PokemonDetailViewModel(
             pokemonID: pokemon.id,
@@ -213,7 +218,8 @@ extension PokemonListViewController: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, willDisplay cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
         // Only trigger pagination when showing unfiltered list and nearing end
         let isFiltering = !viewModel.searchText.isEmpty || viewModel.selectedType != nil
-        if !isFiltering && indexPath.item >= viewModel.filteredPokemon.count - 4 {
+        let count = viewModel.filteredPokemon.count
+        if !isFiltering && count > 4 && indexPath.item >= count - 4 {
             viewModel.loadMore()
         }
     }

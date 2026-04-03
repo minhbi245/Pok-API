@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0910306E540B6B2528E3D03E /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 6AA0FB9242037EC13ECA6230 /* LaunchScreen.storyboard */; };
+		0D0DD87655EFEEC7607FE40C /* PokemonTypeColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3412CD110D37E1ED849E7C8 /* PokemonTypeColor.swift */; };
 		14C6024695EFC05089709A41 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D1B321E0D0F3D433CC9FF90 /* StatsView.swift */; };
 		16963CC002FF53745E315FE8 /* PokemonDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E41323333F438F92642B72A8 /* PokemonDetailViewController.swift */; };
 		1C7CF278064BBFBC27B05736 /* ErrorStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F4E8D0D48B7F7E699E6F1A5 /* ErrorStateView.swift */; };
@@ -113,6 +114,7 @@
 		CF762DC0E3769BCEBCA813E0 /* PokemonStat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonStat.swift; sourceTree = "<group>"; };
 		D75290C2AE24B148970A5943 /* BaseViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseViewController.swift; sourceTree = "<group>"; };
 		DAA64C77B9C0465FA27AE4B5 /* FavoritesRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesRepository.swift; sourceTree = "<group>"; };
+		E3412CD110D37E1ED849E7C8 /* PokemonTypeColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonTypeColor.swift; sourceTree = "<group>"; };
 		E41323333F438F92642B72A8 /* PokemonDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonDetailViewController.swift; sourceTree = "<group>"; };
 		E8A1E2D6B551679E30260314 /* FavoritesRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesRepositoryProtocol.swift; sourceTree = "<group>"; };
 		EA65122A0D20E54039427396 /* TypeFilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypeFilterView.swift; sourceTree = "<group>"; };
@@ -149,6 +151,7 @@
 		11C9D7B25F419C96D4D329CE /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
+				E3412CD110D37E1ED849E7C8 /* PokemonTypeColor.swift */,
 				CA59CF97EBD4AC02C7B0046D /* UIColorHex.swift */,
 			);
 			path = Extensions;
@@ -519,6 +522,7 @@
 				D67779F58D4CBCCEE4D88C21 /* PokemonSpeciesDTO.swift in Sources */,
 				59FAF571B66E5257F26051BE /* PokemonStat.swift in Sources */,
 				29AF4DCC6CD56BA13F8E76E8 /* PokemonType.swift in Sources */,
+				0D0DD87655EFEEC7607FE40C /* PokemonTypeColor.swift in Sources */,
 				DC87C7D477B4323A8F0C3D95 /* SceneDelegate.swift in Sources */,
 				6E8620C6519295B1992092CC /* SearchPokemonUseCase.swift in Sources */,
 				14C6024695EFC05089709A41 /* StatsView.swift in Sources */,

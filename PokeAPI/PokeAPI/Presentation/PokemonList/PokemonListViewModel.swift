@@ -23,6 +23,7 @@ final class PokemonListViewModel {
     private let fetchListUseCase: FetchPokemonListUseCase
     private let favoritesRepository: FavoritesRepositoryProtocol
     private var cancellables = Set<AnyCancellable>()
+    private var loadCancellable: AnyCancellable?
 
     init(fetchListUseCase: FetchPokemonListUseCase, favoritesRepository: FavoritesRepositoryProtocol) {
         self.fetchListUseCase = fetchListUseCase
@@ -62,7 +63,7 @@ final class PokemonListViewModel {
         isLoading = true
         error = nil
 
-        fetchListUseCase.execute(offset: currentOffset, limit: pageSize)
+        loadCancellable = fetchListUseCase.execute(offset: currentOffset, limit: pageSize)
             .receive(on: DispatchQueue.main)
             .sink(
                 receiveCompletion: { [weak self] completion in
@@ -78,7 +79,6 @@ final class PokemonListViewModel {
                     self.canLoadMore = newPokemon.count == self.pageSize
                 }
             )
-            .store(in: &cancellables)
     }
 
     func loadMore() {
@@ -87,6 +87,9 @@ final class PokemonListViewModel {
     }
 
     func refresh() {
+        loadCancellable?.cancel()
+        loadCancellable = nil
+        isLoading = false
         currentOffset = 0
         canLoadMore = true
         pokemon.removeAll()

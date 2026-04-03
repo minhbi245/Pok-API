@@ -64,11 +64,17 @@ final class PokemonDetailViewModel {
             .store(in: &cancellables)
     }
 
+    @Published var evolutionError: String?
+
     private func loadEvolutionChain(id: Int) {
         fetchEvolutionUseCase.execute(id: id)
             .receive(on: DispatchQueue.main)
             .sink(
-                receiveCompletion: { _ in },
+                receiveCompletion: { [weak self] completion in
+                    if case .failure(let err) = completion {
+                        self?.evolutionError = err.localizedDescription
+                    }
+                },
                 receiveValue: { [weak self] chain in
                     self?.evolutionChain = chain
                 }

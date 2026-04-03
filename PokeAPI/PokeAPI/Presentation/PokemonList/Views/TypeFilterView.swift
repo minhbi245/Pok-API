@@ -59,13 +59,17 @@ final class TypeFilterView: UIView {
     }
 
     private func makeChipButton(title: String, tag: Int) -> UIButton {
-        let button = UIButton(type: .system)
-        button.setTitle(title, for: .normal)
-        button.titleLabel?.font = .systemFont(ofSize: 14, weight: .medium)
-        button.layer.cornerRadius = 16
-        button.clipsToBounds = true
+        var config = UIButton.Configuration.filled()
+        config.title = title
+        config.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12)
+        config.cornerStyle = .capsule
+        config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
+            var outgoing = incoming
+            outgoing.font = .systemFont(ofSize: 14, weight: .medium)
+            return outgoing
+        }
+        let button = UIButton(configuration: config)
         button.tag = tag
-        button.contentEdgeInsets = UIEdgeInsets(top: 0, left: 12, bottom: 0, right: 12)
         button.addTarget(self, action: #selector(chipTapped(_:)), for: .touchUpInside)
         return button
     }
